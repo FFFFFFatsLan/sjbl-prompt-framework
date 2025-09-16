@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(tree:*)",
+      "WebFetch(domain:docs.jsonata.org)",
+      "Read(//Users/qs.lan/workspace/golang/src/shipping-sdk-go/mappingx/**)",
+      "Bash(for:*)",
+      "Bash(do )",
+      "Bash(if [ -f \"tasks/$file\" ])",
+      "Bash(then echo \"✓ tasks/$file\")",
+      "Bash(else echo \"✗ tasks/$file - 缺失\")",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(for file in jsonata-output.yaml rules-backup.yaml explanation.md)",
+      "Bash(if [ -f \"templates/$file\" ])",
+      "Bash(then echo \"✓ templates/$file\")",
+      "Bash(else echo \"✗ templates/$file - 缺失\")",
+      "Bash(for file in custom-functions.md standard-jsonata-syntax.md static-mapping-generation-specs.md)",
+      "Bash(if [ -f \"data/$file\" ])",
+      "Bash(then echo \"✓ data/$file\")",
+      "Bash(else echo \"✗ data/$file - 缺失\")",
+      "Bash(if grep -q \"#### $$func\" custom-functions.md)",
+      "Bash(then )",
+      "Bash(else )",
+      "Read(//Users/qs.lan/Desktop/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
