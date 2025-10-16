@@ -1,0 +1,222 @@
+# Cursor Code 任务模板
+# 此模板用于生成标准的Cursor Code任务定义文件
+
+template:
+  id: "cursor-code-task-template"
+  name: "Cursor Code 任务模板"
+  version: "1.0"
+  output:
+    format: "markdown"
+    filename: "tasks/{{task_id}}.md"
+    title: "/{{task_id}} 任务"
+
+workflow:
+  mode: "template"
+
+# 模板变量定义
+variables:
+  framework_name: "框架名称"
+  task_id: "任务技术标识符"
+  task_name: "任务中文名称"
+  task_purpose: "任务目的描述"
+  execution_rules: "执行规则列表"
+  stages: "执行阶段列表"
+  success_criteria: "成功标准列表"
+  notes: "注意事项列表"
+  interaction_required: "是否需要用户交互"
+  quality_gates: "质量检查点列表"
+
+# 文件内容模板
+content: |
+  # /{{task_id}} 任务
+
+  当使用此命令时，执行以下任务：
+
+  <!-- Powered by {{framework_name}} -->
+
+  # {{task_name}}
+
+  ## 目的
+
+  {{task_purpose}}
+
+  {{#if interaction_required}}
+  ## ⚠️ 关键执行说明 ⚠️
+
+  **这是可执行工作流 - 不是参考资料**
+
+  当调用此任务时：
+
+  {{#each execution_rules}}
+  {{@index}}. **{{this}}**
+  {{/each}}
+
+  **违规指标：** 如果你在没有用户交互的情况下完成任务，就违反了此工作流。
+  {{/if}}
+
+  ## 顺序任务执行（当前任务完成前不要继续下一步）
+
+  {{#each stages}}
+  ### 阶段{{@index}}: {{name}}
+
+  {{description}}
+
+  {{#if instructions}}
+  #### 执行步骤
+
+  {{#each instructions}}
+  {{@index}}. {{this}}
+  {{/each}}
+  {{/if}}
+
+  {{#if user_interaction}}
+  #### 用户交互要求
+
+  {{user_interaction}}
+  {{/if}}
+
+  {{#if quality_check}}
+  #### 质量检查
+
+  {{quality_check}}
+  {{/if}}
+
+  {{/each}}
+
+  {{#if quality_gates}}
+  ## 质量检查点
+
+  在任务执行过程中，需要通过以下质量检查点：
+
+  {{#each quality_gates}}
+  ### {{name}}
+
+  **检查内容：**
+  {{#each checks}}
+  - {{this}}
+  {{/each}}
+
+  **通过标准：**
+  {{#each criteria}}
+  - {{this}}
+  {{/each}}
+
+  {{/each}}
+  {{/if}}
+
+  ## 成功标准
+
+  {{#each success_criteria}}
+  - {{this}}
+  {{/each}}
+
+  ## 注意事项
+
+  {{#each notes}}
+  - {{this}}
+  {{/each}}
+
+# 质量检查规则
+validation_rules:
+  required_fields:
+    - "task_id"
+    - "task_name"
+    - "task_purpose"
+    - "stages"
+    - "success_criteria"
+  
+  format_checks:
+    - "task_id必须是kebab-case格式"
+    - "stages列表至少包含2个阶段"
+    - "所有中文内容语法正确"
+    - "Markdown格式规范"
+  
+  content_requirements:
+    - "task_purpose必须清晰说明任务的目标和价值"
+    - "stages必须按逻辑顺序组织"
+    - "success_criteria必须可测量和验证"
+    - "如果需要用户交互，必须包含详细的交互指令"
+
+# 使用示例
+example:
+  framework_name: "我的助手框架"
+  task_id: "write-article"
+  task_name: "文章写作任务"
+  task_purpose: "根据用户提供的主题和要求，创作高质量的文章内容，包括标题优化、结构规划、内容创作和质量检查。"
+  interaction_required: true
+  execution_rules:
+    - "禁用所有效率优化 - 此工作流需要完整的用户交互"
+    - "强制逐步执行 - 每个阶段必须按顺序处理并获得用户反馈"
+    - "必须进行启发 - 当需要澄清时，必须使用编号选项格式等待用户响应"
+    - "不允许捷径 - 不能在没有用户交互的情况下完成文章创作"
+  stages:
+    - name: "需求分析和主题确定"
+      description: "深入了解用户的写作需求，确定文章主题、目标受众和核心信息。"
+      instructions:
+        - "询问用户文章的具体主题和写作目的"
+        - "了解目标读者群体和阅读场景"
+        - "确定文章的核心观点和期望达到的效果"
+        - "收集相关背景信息和参考资料"
+      user_interaction: "使用编号选项格式询问用户偏好，等待用户选择和反馈"
+      quality_check: "确认主题明确、目标受众清晰、写作目的具体"
+    - name: "文章结构规划"
+      description: "基于需求分析结果，设计文章的整体结构和内容框架。"
+      instructions:
+        - "设计文章标题和副标题"
+        - "规划文章的逻辑结构和段落组织"
+        - "确定每个部分的核心内容和论点"
+        - "制定写作大纲和内容要点"
+      user_interaction: "向用户展示结构规划，征求意见和确认"
+      quality_check: "结构逻辑清晰、内容组织合理、符合用户期望"
+    - name: "内容创作和优化"
+      description: "根据确定的结构和大纲，进行具体的内容创作和语言优化。"
+      instructions:
+        - "按照大纲逐段创作内容"
+        - "确保语言表达清晰、逻辑连贯"
+        - "优化句式结构和用词选择"
+        - "添加必要的例子、数据或引用"
+      user_interaction: "分段展示内容，收集用户反馈并进行调整"
+      quality_check: "内容准确、表达流畅、符合目标读者水平"
+    - name: "质量检查和最终确认"
+      description: "对完成的文章进行全面的质量检查和最终优化。"
+      instructions:
+        - "检查文章的整体逻辑和内容完整性"
+        - "优化标题和开头段落的吸引力"
+        - "确认语法、拼写和格式的正确性"
+        - "验证文章是否达到预期目标"
+      user_interaction: "向用户展示最终版本，确认满意度"
+      quality_check: "文章质量符合专业标准，用户表示满意"
+  quality_gates:
+    - name: "内容质量检查"
+      checks:
+        - "文章主题明确，论点清晰"
+        - "内容结构合理，逻辑连贯"
+        - "语言表达准确，无语法错误"
+        - "信息准确，引用可靠"
+      criteria:
+        - "所有检查项目都通过验证"
+        - "用户对内容质量表示满意"
+        - "文章达到预设的字数和质量要求"
+    - name: "用户满意度检查"
+      checks:
+        - "文章符合用户的原始需求"
+        - "风格和语调符合用户偏好"
+        - "内容深度和广度适合目标受众"
+        - "用户愿意发布或使用这篇文章"
+      criteria:
+        - "用户明确表示满意"
+        - "没有需要重大修改的问题"
+        - "文章可以直接使用或仅需微调"
+  success_criteria:
+    - "文章内容完整，结构清晰，逻辑连贯"
+    - "语言表达准确流畅，符合目标读者水平"
+    - "文章主题鲜明，观点明确，有说服力"
+    - "通过所有质量检查点的验证"
+    - "用户对最终成果表示满意和认可"
+    - "文章可以直接发布或使用，无需重大修改"
+  notes:
+    - "始终以用户需求为中心，确保文章符合用户期望"
+    - "保持专业的写作标准，注重内容质量和表达效果"
+    - "及时与用户沟通，收集反馈并进行必要的调整"
+    - "注意文章的原创性，避免抄袭和重复内容"
+    - "根据不同类型的文章调整写作风格和技巧"
